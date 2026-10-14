@@ -1,0 +1,52 @@
+{
+  "liver_volume_cm3": 817.86,
+  "tumor_volume_cm3": 31.63,
+  "tumor_burden_percent": 3.87,
+  "tumor_count": 2,
+  "hepatic_vessel_volume_cm3": 22.94,
+  "portal_vessel_volume_cm3": 29.89,
+  "individual_tumors": [
+    {
+      "tumor_id": 1,
+      "voxel_count": 3581,
+      "volume_cm3": 7.162,
+      "centroid": {
+        "x": 50.0,
+        "y": 65.0,
+        "z": 70.0
+      },
+      "bounding_box": {
+        "min_x": 38.0,
+        "min_y": 53.0,
+        "min_z": 58.0,
+        "max_x": 62.0,
+        "max_y": 77.0,
+        "max_z": 82.0
+      },
+      "closest_hepatic_distance_mm": 8.49,
+      "closest_portal_distance_mm": 2.83
+    },
+    {
+      "tumor_id": 2,
+      "voxel_count": 12234,
+      "volume_cm3": 24.468,
+      "centroid": {
+        "x": 105.0,
+        "y": 90.0,
+        "z": 85.0
+      },
+      "bounding_box": {
+        "min_x": 88.0,
+        "min_y": 73.0,
+        "min_z": 68.0,
+        "max_x": 122.0,
+        "max_y": 107.0,
+        "max_z": 102.0
+      },
+      "closest_hepatic_distance_mm": 0.0,
+      "closest_portal_distance_mm": 0.0
+    }
+  ],
+  "closest_vessel_distance_mm": 1.0,
+  "disclaimer": "Geometric distance estimate — research prototype. Not for clinical diagnosis or surgical execution."
+}
