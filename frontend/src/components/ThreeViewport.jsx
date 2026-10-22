@@ -275,26 +275,26 @@ export default function ThreeViewport({
   };
 
   return (
-    <div className="relative w-full h-[520px] glass-panel overflow-hidden flex flex-col">
+    <div className="relative w-full h-[520px] dark-viewport overflow-hidden flex flex-col rounded-xl border border-slate-800 shadow-md">
       {/* Viewport Toolbar */}
-      <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-slate-900/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-slate-800 text-xs">
+      <div className="absolute top-4 left-4 z-10 flex items-center gap-2 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-700 text-xs shadow-sm">
         <span className="text-slate-400 font-medium mr-1 flex items-center gap-1">
-          <Compass className="w-3.5 h-3.5 text-cyan-400" /> Presets:
+          <Compass className="w-3.5 h-3.5 text-teal-400" /> Presets:
         </span>
-        <button onClick={() => setViewPreset('anterior')} className="hover:text-cyan-400 text-slate-300 font-semibold px-2 py-0.5 rounded bg-slate-800/60">Anterior</button>
-        <button onClick={() => setViewPreset('posterior')} className="hover:text-cyan-400 text-slate-300 font-semibold px-2 py-0.5 rounded bg-slate-800/60">Posterior</button>
-        <button onClick={() => setViewPreset('superior')} className="hover:text-cyan-400 text-slate-300 font-semibold px-2 py-0.5 rounded bg-slate-800/60">Superior</button>
-        <button onClick={() => setViewPreset('left')} className="hover:text-cyan-400 text-slate-300 font-semibold px-2 py-0.5 rounded bg-slate-800/60">Left</button>
-        <button onClick={() => centerAndFitCamera()} className="hover:text-cyan-400 text-slate-300 font-semibold px-2 py-0.5 rounded bg-slate-800/60 flex items-center gap-1">
+        <button onClick={() => setViewPreset('anterior')} className="hover:text-teal-300 text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Anterior</button>
+        <button onClick={() => setViewPreset('posterior')} className="hover:text-teal-300 text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Posterior</button>
+        <button onClick={() => setViewPreset('superior')} className="hover:text-teal-300 text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Superior</button>
+        <button onClick={() => setViewPreset('left')} className="hover:text-teal-300 text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Left</button>
+        <button onClick={() => centerAndFitCamera()} className="hover:text-teal-300 text-slate-200 font-semibold px-2 py-0.5 rounded bg-slate-800 border border-slate-700 flex items-center gap-1">
           <RotateCcw className="w-3 h-3" /> Reset
         </button>
       </div>
 
       {/* Loading Overlay */}
       {isLoading && (
-        <div className="absolute inset-0 z-20 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3">
-          <div className="w-10 h-10 border-4 border-cyan-500/20 border-t-cyan-500 rounded-full animate-spin" />
-          <p className="text-sm font-medium text-cyan-400">Reconstructing Patient Anatomical Twin...</p>
+        <div className="absolute inset-0 z-20 bg-slate-950/85 flex flex-col items-center justify-center gap-3">
+          <div className="w-10 h-10 border-4 border-teal-500/20 border-t-teal-400 rounded-full animate-spin" />
+          <p className="text-sm font-medium text-teal-400">Loading Patient Anatomical Twin...</p>
         </div>
       )}
 
@@ -306,7 +306,7 @@ export default function ThreeViewport({
       />
 
       {/* Viewport Info Overlay */}
-      <div className="absolute bottom-4 left-4 pointer-events-none text-[11px] text-slate-400 bg-slate-950/60 px-3 py-1.5 rounded-lg backdrop-blur-md border border-slate-800 flex items-center gap-3">
+      <div className="absolute bottom-4 left-4 pointer-events-none text-[11px] text-slate-400 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800 flex items-center gap-3">
         <span>Rotate: Left Drag</span>
         <span>Zoom: Scroll</span>
         <span>Pan: Right Drag</span>
