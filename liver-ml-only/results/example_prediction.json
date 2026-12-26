@@ -1,0 +1,11 @@
+[
+  {
+    "prediction": "survived_at_1year",
+    "predicted_class": 1,
+    "survival_score": 0.7114134538159926,
+    "death_score": 0.28858654618400736,
+    "model": "random_forest",
+    "note": "2/49 features missing; training-fitted imputation used. Scores are not clinically calibrated.",
+    "research_only": true
+  }
+]

@@ -111,3 +111,59 @@ export async function predictSurvival(modelName, patientId = null, customFeature
   if (!res.ok) throw new Error(`Prediction failed: ${res.statusText}`);
   return await res.json();
 }
+
+// -------------------------------------------------------------
+// System Health Check
+// -------------------------------------------------------------
+export async function fetchSystemHealth() {
+  const res = await fetch(`${API_BASE}/health`);
+  if (!res.ok) throw new Error(`Health check failed: ${res.statusText}`);
+  return await res.json();
+}
+
+// -------------------------------------------------------------
+// Clinical HCC Machine Learning Endpoints
+// -------------------------------------------------------------
+export async function fetchClinicalHealth() {
+  const res = await fetch(`${API_BASE}/clinical/health`);
+  if (!res.ok) throw new Error(`Clinical health check failed: ${res.statusText}`);
+  return await res.json();
+}
+
+export async function fetchClinicalModelInfo() {
+  const res = await fetch(`${API_BASE}/clinical/model-info`);
+  if (!res.ok) throw new Error(`Failed to fetch clinical model info: ${res.statusText}`);
+  return await res.json();
+}
+
+export async function fetchClinicalSchema() {
+  const res = await fetch(`${API_BASE}/clinical/schema`);
+  if (!res.ok) throw new Error(`Failed to fetch feature schema: ${res.statusText}`);
+  return await res.json();
+}
+
+export async function fetchClinicalEvaluation() {
+  const res = await fetch(`${API_BASE}/clinical/evaluation`);
+  if (!res.ok) throw new Error(`Failed to fetch evaluation artifacts: ${res.statusText}`);
+  return await res.json();
+}
+
+export async function fetchClinicalExamplePatient() {
+  const res = await fetch(`${API_BASE}/clinical/example-patient`);
+  if (!res.ok) throw new Error(`Failed to load example patient: ${res.statusText}`);
+  return await res.json();
+}
+
+export async function predictClinicalSurvival(payload) {
+  const res = await fetch(`${API_BASE}/clinical/predict`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({ detail: res.statusText }));
+    throw new Error(errorData.detail || `Clinical prediction failed with status ${res.status}`);
+  }
+  return await res.json();
+}
+

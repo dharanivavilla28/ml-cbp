@@ -1,0 +1,13 @@
+{
+  "note": "First three reserved-holdout rows in fixed split order; not cherry-picked for correctness.",
+  "record_ids": [
+    "HCC-021",
+    "HCC-010",
+    "HCC-075"
+  ],
+  "actual_labels": [
+    1,
+    1,
+    1
+  ]
+}

@@ -1,0 +1,50 @@
+name,type,coding_or_unit,missing_value
+gender,categorical,"0=female, 1=male",null in JSON; blank in CSV; ? in original
+symptoms,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+alcohol,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hbsag,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hbeag,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hbcab,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hcvab,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+cirrhosis,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+endemic,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+smoking,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+diabetes,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+obesity,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hemochromatosis,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hypertension,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+renal_insufficiency,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hiv,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+nash,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+varices,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+splenomegaly,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+portal_hypertension,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+portal_vein_thrombosis,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+metastasis,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+hallmark,categorical,"0=no, 1=yes",null in JSON; blank in CSV; ? in original
+age,numeric,years,null in JSON; blank in CSV; ? in original
+alcohol_grams_day,numeric,g/day,null in JSON; blank in CSV; ? in original
+smoking_packs_year,numeric,source packs/year,null in JSON; blank in CSV; ? in original
+performance_status,categorical,0=active; 1=restricted; 2=ambulatory; 3=selfcare; 4=disabled,null in JSON; blank in CSV; ? in original
+encephalopathy,categorical,1=none; 2=grade I/II; 3=grade III/IV,null in JSON; blank in CSV; ? in original
+ascites,categorical,1=none; 2=mild; 3=moderate/severe,null in JSON; blank in CSV; ? in original
+inr,numeric,ratio,null in JSON; blank in CSV; ? in original
+afp,numeric,ng/mL,null in JSON; blank in CSV; ? in original
+hemoglobin,numeric,g/dL,null in JSON; blank in CSV; ? in original
+mcv,numeric,fL,null in JSON; blank in CSV; ? in original
+leukocytes,numeric,G/L (source label),null in JSON; blank in CSV; ? in original
+platelets,numeric,G/L (source label),null in JSON; blank in CSV; ? in original
+albumin,numeric,mg/dL (source label; verify before clinical reuse),null in JSON; blank in CSV; ? in original
+total_bilirubin,numeric,mg/dL,null in JSON; blank in CSV; ? in original
+alt,numeric,U/L,null in JSON; blank in CSV; ? in original
+ast,numeric,U/L,null in JSON; blank in CSV; ? in original
+ggt,numeric,U/L,null in JSON; blank in CSV; ? in original
+alp,numeric,U/L,null in JSON; blank in CSV; ? in original
+total_proteins,numeric,g/dL (source label),null in JSON; blank in CSV; ? in original
+creatinine,numeric,mg/dL,null in JSON; blank in CSV; ? in original
+nodules,numeric,count,null in JSON; blank in CSV; ? in original
+major_dimension,numeric,cm,null in JSON; blank in CSV; ? in original
+direct_bilirubin,numeric,mg/dL,null in JSON; blank in CSV; ? in original
+iron,numeric,mcg/dL,null in JSON; blank in CSV; ? in original
+oxygen_saturation,numeric,% (source label; includes values above 100),null in JSON; blank in CSV; ? in original
+ferritin,numeric,ng/mL,null in JSON; blank in CSV; ? in original

@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Maximize, Layers, Image as ImageIcon } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Layers, Image as ImageIcon, Sliders } from 'lucide-react';
 import { getSliceUrl, fetchVolumeInfo } from '../services/api';
 
 export default function MedicalImageViewer({ caseId, structureStates }) {
@@ -9,20 +9,23 @@ export default function MedicalImageViewer({ caseId, structureStates }) {
 
   useEffect(() => {
     if (!caseId) return;
-    fetchVolumeInfo(caseId).then(info => {
-      setVolumeInfo(info);
-      setSlices({
-        axial: Math.floor(info.axial_max / 2),
-        coronal: Math.floor(info.coronal_max / 2),
-        sagittal: Math.floor(info.sagittal_max / 2),
-      });
-    }).catch(err => console.error("Error fetching volume info:", err));
+    fetchVolumeInfo(caseId)
+      .then(info => {
+        setVolumeInfo(info);
+        setSlices({
+          axial: Math.floor(info.axial_max / 2),
+          coronal: Math.floor(info.coronal_max / 2),
+          sagittal: Math.floor(info.sagittal_max / 2),
+        });
+      })
+      .catch(err => console.error("Error fetching volume info:", err));
   }, [caseId]);
 
   if (!volumeInfo) {
     return (
-      <div className="glass-panel p-6 mb-6 flex items-center justify-center h-64 text-slate-500">
-        Loading Medical Image Viewer...
+      <div className="bg-white border border-slate-200 p-10 flex items-center justify-center h-64 text-slate-500 text-xs font-semibold rounded-xl shadow-xs">
+        <div className="w-5 h-5 border-2 border-teal-600 border-t-transparent rounded-full animate-spin mr-3" />
+        Loading Multi-Planar CT Slice Viewer...
       </div>
     );
   }
@@ -49,39 +52,42 @@ export default function MedicalImageViewer({ caseId, structureStates }) {
     };
 
     return (
-      <div className="flex flex-col bg-slate-950 rounded-xl overflow-hidden border border-slate-800">
-        <div className="flex justify-between items-center p-2 bg-slate-900 border-b border-slate-800 text-xs">
-          <span className="font-bold text-slate-300 uppercase">{planeKey}</span>
-          <span className="text-slate-500 font-mono">Slice: {currentSlice} / {maxSlice - 1}</span>
+      <div className="flex flex-col bg-slate-950 rounded-xl overflow-hidden border border-slate-800 shadow-md">
+        <div className="flex justify-between items-center p-2.5 bg-slate-900 border-b border-slate-800 text-xs">
+          <span className="font-bold text-white uppercase font-heading tracking-wider">{planeKey} Plane</span>
+          <span className="text-teal-400 font-mono text-[11px] font-semibold">
+            Slice {currentSlice} / {maxSlice - 1}
+          </span>
         </div>
         
         <div 
-          className="relative flex-1 bg-black flex items-center justify-center overflow-hidden group min-h-[250px]"
+          className="relative flex-1 bg-black flex items-center justify-center overflow-hidden group min-h-[280px]"
           onWheel={handleWheel}
         >
           <img 
             src={url} 
             alt={`${planeKey} view`}
             className="max-w-full max-h-full object-contain"
-            key={`${url}-${Date.now()}`} // to force update slightly or we can rely on cache
+            key={url}
             style={{ width: '100%', height: '100%' }}
           />
-          {/* Overlay text */}
-          <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center bg-black/20">
-            <span className="text-white bg-black/60 px-2 py-1 rounded text-xs">Scroll to navigate</span>
+          <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center bg-black/40">
+            <span className="text-white bg-slate-900/90 px-3 py-1 rounded text-[11px] font-medium border border-slate-700 shadow-sm">
+              Scroll wheel to step slices
+            </span>
           </div>
         </div>
 
         <div className="p-3 bg-slate-900 border-t border-slate-800">
           <div className="flex items-center gap-3">
-            <span className="text-[10px] text-slate-500 uppercase">Slice</span>
+            <span className="text-[10px] text-slate-400 uppercase font-semibold">Slice</span>
             <input 
               type="range"
               min="0"
               max={maxSlice - 1}
               value={currentSlice}
               onChange={(e) => setSlices(prev => ({ ...prev, [planeKey]: parseInt(e.target.value) }))}
-              className="flex-1"
+              className="flex-1 accent-teal-400 cursor-pointer"
             />
           </div>
         </div>
@@ -90,20 +96,33 @@ export default function MedicalImageViewer({ caseId, structureStates }) {
   };
 
   return (
-    <div className="glass-panel p-6 mb-6">
-      <div className="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+    <div className="bg-white border border-slate-200 p-6 rounded-xl shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 border-b border-slate-100 pb-3">
         <div>
-          <h2 className="text-lg font-bold text-white uppercase tracking-wider font-heading flex items-center gap-2">
-            <ImageIcon className="w-5 h-5 text-cyan-400" />
-            Medical Image Viewer
-          </h2>
-          <p className="text-xs text-slate-400 mt-1">
-            2D Multiplanar Reconstruction (MPR) with real-time segmentation overlays.
+          <h3 className="text-base font-bold text-slate-900 font-heading">
+            Multi-Planar Reformatted (MPR) CT Slices
+          </h3>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Synchronized axial, coronal, and sagittal viewports with active segmentation mask overlays.
           </p>
+        </div>
+
+        {/* Window Level Controls */}
+        <div className="flex items-center gap-3 bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 text-xs">
+          <div className="flex items-center gap-1.5 text-slate-700 font-semibold">
+            <Sliders className="w-3.5 h-3.5 text-teal-600" />
+            <span>CT Window:</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="text-[11px] text-slate-500 font-mono">W: {windowSettings.width}</span>
+            <span className="text-slate-300">|</span>
+            <span className="text-[11px] text-slate-500 font-mono">C: {windowSettings.center}</span>
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* 3 Orthogonal Planes Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {renderPlane('axial', volumeInfo.axial_max)}
         {renderPlane('coronal', volumeInfo.coronal_max)}
         {renderPlane('sagittal', volumeInfo.sagittal_max)}

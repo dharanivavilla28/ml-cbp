@@ -1,0 +1,9 @@
+{
+  "url": "https://archive.ics.uci.edu/static/public/423/hcc+survival.zip",
+  "downloaded_utc": "2026-10-16",
+  "sha256_zip": "56a0aa7082be85af1af14602f75d438cae02f029207ae861ef03fbc44d4f6e8a",
+  "sha256_data": "f65040b1ab342154600ec6781021f83ae419782e24831cc403b7469115c7c606",
+  "license": "CC BY 4.0",
+  "source_page": "https://archive.ics.uci.edu/dataset/423/hcc+survival",
+  "doi": "https://doi.org/10.24432/C5TS4S"
+}
