@@ -103,6 +103,35 @@ npm run dev
 | `GET` | `/api/cases/{case_id}/metrics` | Quantitative anatomical metrics |
 | `GET` | `/api/cases/{case_id}/mesh/{structure}` | Binary GLB 3D surface mesh stream |
 | `POST` | `/api/cases/{case_id}/reconstruct` | Trigger dynamic 3D marching cubes surface reconstruction |
+| `GET` | `/api/cases/{case_id}/surgery` | Tumor components, segmentation availability, and voxel spacing for planning |
+| `POST` | `/api/cases/{case_id}/surgery/simulate` | Estimate the resection and remaining liver volumes for selected tumor IDs and margin |
+| `GET` | `/api/cases/{case_id}/surgery/mesh` | Transient GLB overlay for resection, remaining liver, or selected tumors |
+
+## Virtual Liver Surgery Simulator
+
+Open **Surgical Simulator** in the workstation tabs. Select one or more connected tumor regions, set a proposed margin from 0 to 30 mm, and inspect the original anatomy, proposed resection, or remaining liver in the 3D view. Save, rename, compare, and delete scenario rows; scenarios are stored in browser session storage, scoped to the selected case and tab session.
+
+The estimator expands the selected tumor voxels by the proposed Euclidean distance in millimeters, using the image voxel spacing, clips the region to the liver mask, and calculates volumes by counting voxels. The CT, source masks, and saved source meshes are not changed. GLB previews are generated in memory and are not saved to the case directory. If required masks are missing, the simulator reports that the case cannot be simulated.
+
+These values are research estimates only. They are not clinically validated measurements, medical advice, or surgical recommendations. Vessel-aware planning and arbitrary freehand resection planes are not implemented.
+
+### Run the application
+
+From the repository root, start the API and built frontend:
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://localhost:8000`. For frontend development, use a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite development server runs at `http://localhost:3000` and proxies API requests to port 8000.
 
 ---
 

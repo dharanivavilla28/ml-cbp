@@ -12,6 +12,7 @@ import DataProvenance from './components/DataProvenance';
 import MetadataTab from './components/MetadataTab';
 import CaseComparison from './components/CaseComparison';
 import SurvivalAnalytics from './components/SurvivalAnalytics';
+import SurgicalSimulator from './components/SurgicalSimulator';
 
 import {
   fetchCases,
@@ -251,6 +252,16 @@ export default function App() {
                 metrics={digitalTwin?.metrics}
               />
             </div>
+          )}
+
+          {/* TAB 5: NON-DESTRUCTIVE VIRTUAL SURGERY PLANNING */}
+          {activeTab === 'surgery' && (
+            <SurgicalSimulator
+              caseId={selectedCaseId}
+              structuresAvailable={digitalTwin?.structures_available || []}
+              structureStates={structureStates}
+              digitalTwin={digitalTwin}
+            />
           )}
 
           {/* Structure Inspection Modal */}

@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.api.cases import router as cases_router
 from backend.api.survival import router as survival_router
+from backend.api.surgery import router as surgery_router
 from backend.core.config import DATA_DIR, DEMO_DIR
 
 app = FastAPI(
@@ -33,6 +34,7 @@ app.add_middleware(
 # Include API routers
 app.include_router(cases_router)
 app.include_router(survival_router)
+app.include_router(surgery_router)
 
 @app.get("/api/health")
 def health_check():

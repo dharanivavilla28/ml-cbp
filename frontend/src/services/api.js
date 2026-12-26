@@ -1,5 +1,33 @@
 const API_BASE = '/api';
 
+async function readResponse(res, label) {
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.detail || `${label}: ${res.statusText}`);
+  }
+  return res.json();
+}
+
+export async function fetchSurgeryData(caseId) {
+  return readResponse(await fetch(`${API_BASE}/cases/${caseId}/surgery`), 'Failed to load surgical planning data');
+}
+
+export async function simulateResection(caseId, tumorIds, marginMm) {
+  return readResponse(await fetch(`${API_BASE}/cases/${caseId}/surgery/simulate`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tumor_ids: tumorIds, margin_mm: Number(marginMm) })
+  }), 'Resection simulation failed');
+}
+
+export function getSurgeryMeshUrl(caseId, tumorIds, marginMm, view) {
+  const query = new URLSearchParams();
+  tumorIds.forEach((id) => query.append('tumor_ids', id));
+  query.set('margin_mm', marginMm);
+  query.set('view', view);
+  return `${API_BASE}/cases/${caseId}/surgery/mesh?${query.toString()}`;
+}
+
 export async function fetchCases() {
   const res = await fetch(`${API_BASE}/cases`);
   if (!res.ok) throw new Error(`Failed to fetch cases: ${res.statusText}`);

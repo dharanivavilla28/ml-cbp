@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, Database, RefreshCw, ShieldAlert, GitCompare, Cpu, Layers, BarChart3, Box } from 'lucide-react';
+import { Activity, Database, RefreshCw, ShieldAlert, GitCompare, Cpu, Layers, Box, Scissors } from 'lucide-react';
 
 export default function Navbar({
   cases,
@@ -127,6 +127,18 @@ export default function Navbar({
         >
           <Layers className="w-4 h-4" />
           <span>Multi-Slice CT Workstation</span>
+        </button>
+
+        <button
+          onClick={() => onSelectTab('surgery')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            activeTab === 'surgery'
+              ? 'bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-300 border border-cyan-500/50 shadow-md shadow-cyan-500/10'
+              : 'text-slate-400 hover:text-white hover:bg-slate-900/60'
+          }`}
+        >
+          <Scissors className="w-4 h-4" />
+          <span>Surgical Simulator</span>
         </button>
 
         <button
