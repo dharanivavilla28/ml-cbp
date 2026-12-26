@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from backend.api.cases import router as cases_router
 from backend.api.survival import router as survival_router
 from backend.api.clinical_prediction import router as clinical_router
+from backend.api.surgery import router as surgery_router
 from backend.services.clinical_prediction_service import clinical_service
 from backend.services.dataset_manager import DatasetManager
 from backend.core.config import DATA_DIR, DEMO_DIR
@@ -37,6 +38,7 @@ app.add_middleware(
 app.include_router(cases_router)
 app.include_router(survival_router)
 app.include_router(clinical_router)
+app.include_router(surgery_router)
 
 dataset_manager = DatasetManager()
 

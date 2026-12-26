@@ -5,6 +5,7 @@ import ImagingWorkspace from './components/ImagingWorkspace';
 import ClinicalPrediction from './components/ClinicalPrediction';
 import ModelEvaluation from './components/ModelEvaluation';
 import ResearchMethods from './components/ResearchMethods';
+import SurgicalSimulator from './components/SurgicalSimulator';
 
 import {
   fetchCases,
@@ -21,7 +22,7 @@ const DEFAULT_STRUCTURE_STATES = {
 };
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'imaging' | 'clinical' | 'evaluation' | 'methods'
+  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'imaging' | 'clinical' | 'evaluation' | 'methods' | 'surgery'
   const [systemHealth, setSystemHealth] = useState(null);
   const [cases, setCases] = useState([]);
   const [selectedCaseId, setSelectedCaseId] = useState('');
@@ -182,6 +183,15 @@ export default function App() {
 
           {activeTab === 'methods' && (
             <ResearchMethods />
+          )}
+
+          {activeTab === 'surgery' && (
+            <SurgicalSimulator
+              caseId={selectedCaseId}
+              structuresAvailable={digitalTwin?.structures_available || []}
+              structureStates={structureStates}
+              digitalTwin={digitalTwin}
+            />
           )}
         </main>
       </div>

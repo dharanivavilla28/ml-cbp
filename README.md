@@ -154,9 +154,16 @@ python -m unittest tests/test_backend_integration.py -v
 
 # 2. Standalone ML pipeline and holdout isolation tests (5 tests)
 python -m unittest discover -s liver-ml-only/tests -v
+
+# 3. Surgical simulator voxel calculation tests
+python -m unittest discover -s backend/tests -v
+
+# 4. Surgical scenario management tests
+cd frontend
+npm test
 ```
 
-All **13 tests pass cleanly**.
+The main-branch integration and ML suites include 13 tests. The simulator adds separate calculation and scenario-management suites.
 
 ---
 
@@ -166,3 +173,19 @@ All **13 tests pass cleanly**.
 2. **Dataset Size**: The clinical model was trained on 165 total patient records from the UCI HCC database (132 dev / 33 holdout). While cross-validation and holdout validation show strong discriminative ability (ROC-AUC 0.8538), external prospective validation is required prior to clinical deployment.
 3. **Missing Value Imputation**: Median and mode imputation were fitted strictly on the development folds. Predictions for patients with many missing values should be interpreted with high caution.
 4. **Modality Distinction**: The imaging cohort (CRLM) and clinical cohort (HCC) represent distinct pathology groups.
+
+## 8. Virtual Liver Surgery Simulator
+
+Open **Surgical Simulator** in the workstation navigation. Select one or more connected tumor regions, adjust a proposed margin from 0 through 30 mm, and inspect original anatomy, proposed resection, or remaining liver in the interactive 3D view. Save, rename, compare, and delete scenarios. Plans are stored in browser session storage, scoped to the selected case and tab session.
+
+The estimator expands selected tumor voxels by the proposed Euclidean distance in millimeters using image voxel spacing, clips that region to the liver mask, and counts voxels for estimated resected and remaining volumes. CT images, source masks, and source meshes are not modified. GLB preview surfaces are generated in memory. Cases without liver or tumor segmentation report an unavailable state.
+
+These are research estimates, not clinically validated measurements, medical advice, or surgical recommendations. Vessel-aware planning and arbitrary freehand resection planes are not implemented.
+
+Simulator API routes:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/cases/{case_id}/surgery` | Tumor regions, voxel spacing, and data availability |
+| `POST` | `/api/cases/{case_id}/surgery/simulate` | Estimate resected and remaining liver volumes |
+| `GET` | `/api/cases/{case_id}/surgery/mesh` | Transient resection, remaining liver, or selected-tumor GLB |

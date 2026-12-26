@@ -7,7 +7,8 @@ import {
   BookOpen, 
   Home, 
   ShieldCheck, 
-  AlertCircle 
+  AlertCircle,
+  Scissors
 } from 'lucide-react';
 
 export default function Navbar({
@@ -22,7 +23,8 @@ export default function Navbar({
     { id: 'imaging', label: 'Imaging Workspace', icon: Layers },
     { id: 'clinical', label: 'Clinical Prediction', icon: Cpu },
     { id: 'evaluation', label: 'Model Evaluation', icon: BarChart3 },
-    { id: 'methods', label: 'Data & Methods', icon: BookOpen }
+    { id: 'methods', label: 'Data & Methods', icon: BookOpen },
+    { id: 'surgery', label: 'Surgical Simulator', icon: Scissors }
   ];
 
   return (

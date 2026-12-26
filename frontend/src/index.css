@@ -628,3 +628,66 @@ input[type="range"] {
   height: 6px;
   border-radius: 9999px;
 }
+
+/* Virtual surgery planning workspace */
+.surgery-workspace { color: #e7eef9; }
+.surgery-heading { display:flex; align-items:center; justify-content:space-between; gap:20px; margin: 8px 0 20px; }
+.surgery-heading h2 { font-size:25px; line-height:1.25; margin:5px 0 3px; letter-spacing:-.035em; }
+.surgery-heading p,.surgery-plans-heading p { color:#8998ad; font-size:12px; }
+.surgery-eyebrow { display:flex; align-items:center; gap:7px; color:#62d4ee; font-size:9px; font-weight:800; letter-spacing:.16em; }
+.surgery-case-pill { display:flex; align-items:center; gap:8px; padding:9px 12px; background:#0d1726; border:1px solid #1e3143; border-radius:9px; color:#c4d0e0; font-size:11px; font-weight:700; }
+.surgery-case-pill span,.surgery-live i { width:7px; height:7px; border-radius:50%; background:#35d7a1; box-shadow:0 0 12px #35d7a177; }
+.surgery-layout { display:grid; grid-template-columns:minmax(0,1.72fr) minmax(310px,.8fr); gap:16px; align-items:stretch; }
+.surgery-view-column { min-width:0; }
+.surgery-view-tabs { display:flex; align-items:center; gap:5px; height:42px; padding:4px 5px; margin-bottom:8px; background:#0b1320; border:1px solid #192536; border-radius:10px; }
+.surgery-view-tabs button { border:0; border-radius:7px; background:transparent; color:#8c9aaf; padding:8px 11px; font:600 10px Inter,sans-serif; white-space:nowrap; }
+.surgery-view-tabs button.selected { background:#123143; color:#75e4f8; box-shadow:inset 0 0 0 1px #1e6070; }
+.surgery-calculating { display:flex; align-items:center; gap:6px; margin-left:auto; padding:0 8px; color:#91a1b6; font-size:10px; white-space:nowrap; }
+.surgery-legend { display:flex; align-items:center; flex-wrap:wrap; gap:13px; padding:10px 3px; color:#95a3b6; font-size:9px; }
+.surgery-legend span,.surgery-volume-key span { display:flex; align-items:center; gap:6px; }
+.surgery-legend i,.surgery-volume-key i { display:inline-block; width:7px; height:7px; border-radius:2px; }
+.legend-original { background:#e95559; }.legend-region { background:#ff792e; }.legend-tumor { background:#ffd166; }
+.surgery-controls-hint { margin-left:auto; color:#68798f; }
+.surgery-panel { padding:16px; background:linear-gradient(145deg,rgba(14,24,39,.96),rgba(10,17,29,.98)); border:1px solid #1a2b3d; border-radius:13px; box-shadow:0 12px 34px #0002; }
+.surgery-panel-title,.surgery-panel-title>div { display:flex; align-items:center; justify-content:space-between; }
+.surgery-panel-title { padding-bottom:13px; border-bottom:1px solid #1b2939; }
+.surgery-panel-title>div { justify-content:flex-start; gap:9px; }.surgery-panel-title h3,.surgery-plans-heading h3 { margin:0; color:#edf4ff; font:650 13px Outfit,sans-serif; }
+.surgery-step { display:grid; place-items:center; width:23px; height:23px; border:1px solid #285266; border-radius:7px; color:#6dd9ef; background:#0b2531; font:800 9px Inter,sans-serif; }
+.surgery-live { display:flex; align-items:center; gap:6px; color:#69d9b2; font-size:8px; font-weight:800; letter-spacing:.09em; }
+.surgery-live i { width:6px; height:6px; }
+.surgery-label { display:flex; justify-content:space-between; margin:15px 0 8px; color:#c7d3e3; font-size:10px; font-weight:700; }
+.surgery-label span { color:#73869d; font-size:9px; font-weight:500; }
+.surgery-tumors { display:flex; flex-direction:column; gap:6px; max-height:158px; overflow:auto; padding-right:2px; }
+.surgery-tumor { display:grid; grid-template-columns:15px minmax(0,1fr); column-gap:8px; align-items:center; padding:9px 9px; background:#0b1421; border:1px solid #1b2938; border-radius:8px; cursor:pointer; }
+.surgery-tumor.checked { background:#142331; border-color:#33556a; }
+.surgery-tumor input { position:absolute; opacity:0; width:1px; height:1px; }
+.surgery-check { display:grid; place-items:center; width:14px; height:14px; border:1px solid #536276; border-radius:4px; color:transparent; }
+.surgery-tumor.checked .surgery-check { border-color:#4acde1; color:#06151a; background:#4acde1; }
+.surgery-tumor-info { display:flex; justify-content:space-between; align-items:center; gap:8px; min-width:0; }
+.surgery-tumor-info strong { color:#e1eaf5; font-size:10px; }.surgery-tumor-info small { color:#8c9cb0; font-size:9px; white-space:nowrap; }
+.surgery-tumor-loc { grid-column:2; margin-top:4px; color:#687d92; font-size:8px; font-variant-numeric:tabular-nums; }
+.surgery-margin-row { display:flex; justify-content:space-between; align-items:center; margin:15px 0 6px; }.surgery-margin-row .surgery-label { margin:0; }
+.surgery-margin-row>strong { color:#e6f4ff; font:700 15px Outfit,sans-serif; }.surgery-margin-row small,.surgery-stat small { color:#8494a8; font:500 9px Inter,sans-serif; }
+.surgery-range { width:100%; accent-color:#3dcbe1; height:4px; }.surgery-range-labels { display:flex; justify-content:space-between; margin-top:3px; color:#66778c; font-size:8px; }
+.surgery-stats { display:grid; grid-template-columns:1fr 1fr; margin-top:14px; overflow:hidden; border:1px solid #203044; border-radius:9px; }
+.surgery-stat { display:flex; flex-direction:column; gap:5px; min-height:58px; justify-content:center; padding:8px 10px; background:#0b1420; border-bottom:1px solid #1c2938; }
+.surgery-stat:nth-child(odd) { border-right:1px solid #1c2938; }.surgery-stat:nth-last-child(-n+2) { border-bottom:0; }
+.surgery-stat span,.surgery-volume-head { color:#8999ad; font-size:9px; }.surgery-stat strong { color:#edf5ff; font:700 17px Outfit,sans-serif; font-variant-numeric:tabular-nums; }.surgery-stat strong.orange,.orange { color:#ff9b62; }.surgery-stat strong.mint,.mint { color:#5be0b4; }
+.surgery-volume-compare { padding:11px 1px 9px; }.surgery-volume-head { display:flex; justify-content:space-between; margin-bottom:7px; }.surgery-volume-head span:first-child { color:#c1cede; font-weight:650; }
+.surgery-volume-bar { display:flex; height:8px; overflow:hidden; border-radius:5px; background:#28384b; }.volume-remaining { background:linear-gradient(90deg,#23ae89,#51d6b2); transition:width .25s ease; }.volume-resected { background:linear-gradient(90deg,#f88846,#ec5e51); transition:width .25s ease; }
+.surgery-volume-key { display:flex; gap:14px; margin-top:7px; color:#8695a8; font-size:8px; }.surgery-volume-key .legend-original { background:#35c49c; }.surgery-volume-key .legend-region { background:#f47d47; }
+.surgery-save-button { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:10px; border:1px solid #276073; border-radius:8px; background:linear-gradient(110deg,#124155,#123147); color:#92edfa; font:700 10px Inter,sans-serif; }.surgery-save-button:hover { border-color:#43b6c8; background:#16465a; }.surgery-save-button:disabled { opacity:.45; cursor:not-allowed; }
+.surgery-method-note { margin-top:8px; color:#718196; font-size:8px; text-align:center; }
+.surgery-plans { margin-top:16px; padding:15px 16px 11px; background:linear-gradient(145deg,rgba(14,24,39,.96),rgba(10,17,29,.98)); border:1px solid #1a2b3d; }.surgery-plans-heading,.surgery-plans-heading>div { display:flex; justify-content:space-between; align-items:center; }.surgery-plans-heading>div { justify-content:flex-start; gap:10px; }.surgery-plans-heading p { margin-top:3px; font-size:9px; }.surgery-count { padding:5px 8px; border:1px solid #263447; border-radius:99px; color:#94a7bd; font-size:8px; font-weight:800; letter-spacing:.08em; }
+.surgery-plans-empty { display:flex; justify-content:center; align-items:center; gap:8px; min-height:73px; margin-top:12px; border:1px dashed #293a4e; border-radius:9px; color:#7e8fa5; font-size:10px; }
+.surgery-table-wrap { overflow-x:auto; margin-top:12px; }.surgery-table { width:100%; border-collapse:collapse; text-align:left; white-space:nowrap; }.surgery-table th { padding:9px 8px; border-bottom:1px solid #263548; color:#75889e; font-size:8px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }.surgery-table td { padding:8px; border-bottom:1px solid #1b2939; color:#c0cede; font-size:9px; font-variant-numeric:tabular-nums; }.surgery-table tr:last-child td { border-bottom:0; }
+.surgery-plan-name { width:115px; padding:5px 6px; border:1px solid transparent; border-radius:5px; outline:none; background:transparent; color:#e4edf8; font:600 9px Inter,sans-serif; }.surgery-plan-name:hover,.surgery-plan-name:focus { border-color:#315168; background:#0c1826; }
+.surgery-table-percent { display:flex; align-items:center; gap:7px; }.surgery-table-percent>span { width:34px; }.surgery-table-percent>div { width:65px; height:5px; overflow:hidden; border-radius:5px; background:#263548; }.surgery-table-percent i { display:block; height:100%; border-radius:5px; background:#38c69e; }
+.surgery-icon-button { display:grid; place-items:center; padding:5px; border:0; border-radius:5px; background:transparent; color:#71849a; }.surgery-icon-button:hover { background:#42212a; color:#ff8a8a; }
+.surgery-disclaimer { display:flex; align-items:flex-start; gap:7px; margin-top:12px; padding-top:10px; border-top:1px solid #1a2939; color:#8190a3; font-size:9px; line-height:1.5; }.surgery-disclaimer svg { flex:none; margin-top:1px; color:#e6b46a; }
+.surgery-state { display:flex; align-items:center; justify-content:center; gap:10px; min-height:260px; color:#9baabc; font-size:12px; }.surgery-empty { justify-content:flex-start; padding:20px; border:1px solid #513923; border-radius:12px; background:#21190f; color:#e5ba76; }.surgery-empty strong { font-size:12px; }.surgery-empty p { margin-top:5px; color:#ad9b80; font-size:10px; }.surgery-error { display:flex; align-items:center; gap:8px; margin:0 0 12px; padding:10px 12px; border:1px solid #62333b; border-radius:8px; background:#29171e; color:#ff9da2; font-size:10px; }
+.viewport-error { position:absolute; right:12px; bottom:12px; z-index:15; max-width:300px; padding:8px 10px; border:1px solid #66373c; border-radius:7px; background:rgba(39,20,26,.94); color:#ffb0b2; font-size:10px; line-height:1.45; }
+@keyframes surgery-spin { to { transform: rotate(360deg); } }
+.surgery-workspace .spin { animation:surgery-spin 1s linear infinite; }
+@media(max-width:1100px) { .surgery-layout { grid-template-columns:1fr; }.surgery-panel { display:grid; grid-template-columns:1fr 1fr; column-gap:18px; }.surgery-panel-title,.surgery-stats,.surgery-volume-compare,.surgery-save-button,.surgery-method-note { grid-column:1 / -1; }.surgery-tumors { grid-row:span 3; }.surgery-panel-title { margin-bottom:0; } }
+@media(max-width:650px) { .surgery-heading { align-items:flex-start; flex-direction:column; }.surgery-heading h2 { font-size:21px; }.surgery-panel { display:block; }.surgery-view-tabs { overflow-x:auto; }.surgery-view-tabs button { padding:8px 7px; font-size:9px; }.surgery-controls-hint { display:none!important; }.surgery-tumors { max-height:190px; } }

@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Eye, RotateCcw, Box, Compass, Maximize2, Layers } from 'lucide-react';
-import { getMeshUrl } from '../services/api';
+import { getMeshUrl, getSurgeryMeshUrl } from '../services/api';
 
 const STRUCTURE_COLOR_DEFAULTS = {
   liver: '#EF4444',
@@ -17,7 +17,8 @@ export default function ThreeViewport({
   structuresAvailable = [],
   structureStates,
   onSelectStructure,
-  selectedStructure
+  selectedStructure,
+  surgeryPreview = null
 }) {
   const mountRef = useRef(null);
   const sceneRef = useRef(null);
@@ -168,6 +169,7 @@ export default function ThreeViewport({
           undefined,
           (err) => {
             console.warn(`Failed loading mesh for ${struct}:`, err);
+            setLoadError(`Could not load the ${struct.replace('_', ' ')} surface mesh.`);
             resolve({ struct, success: false });
           }
         );
@@ -181,6 +183,33 @@ export default function ThreeViewport({
     });
   }, [caseId, structuresAvailable]);
 
+  // Surgical overlays are generated transiently from the source voxel masks.
+  useEffect(() => {
+    if (!caseId || !meshGroupRef.current) return undefined;
+    const group = meshGroupRef.current;
+    group.children.filter((child) => child.userData?.surgeryOverlay).forEach((child) => group.remove(child));
+    setLoadError(null);
+    if (!surgeryPreview || surgeryPreview.view === 'before' || !surgeryPreview.tumorIds?.length) return undefined;
+
+    const loader = new GLTFLoader();
+    const views = surgeryPreview.view === 'plan' ? ['resection', 'selected-tumors'] : ['remaining'];
+    let cancelled = false;
+    views.forEach((view) => {
+      loader.load(getSurgeryMeshUrl(caseId, surgeryPreview.tumorIds, surgeryPreview.marginMm, view), (gltf) => {
+        if (cancelled || !meshGroupRef.current) return;
+        const root = gltf.scene;
+        root.name = `surgery-${view}`;
+        root.userData.surgeryOverlay = true;
+        root.traverse((child) => { if (child.isMesh) child.name = `surgery-${view}`; });
+        meshGroupRef.current.add(root);
+      }, undefined, (error) => {
+        console.warn(`Unable to load ${view} simulation overlay`, error);
+        setLoadError('Could not render this simulation surface. Try a different view or margin.');
+      });
+    });
+    return () => { cancelled = true; };
+  }, [caseId, surgeryPreview?.view, surgeryPreview?.marginMm, surgeryPreview?.tumorIds?.join(',')]);
+
   // Update mesh visibility, opacity, wireframe dynamically from parent state
   useEffect(() => {
     Object.keys(meshesRef.current).forEach((struct) => {
@@ -188,7 +217,8 @@ export default function ThreeViewport({
       const state = structureStates[struct];
       if (!root || !state) return;
 
-      root.visible = state.visible;
+      const postViewHides = surgeryPreview?.view === 'post' && ['liver', 'tumor'].includes(struct);
+      root.visible = state.visible && !postViewHides;
 
       root.traverse((child) => {
         if (child.isMesh && child.material) {
@@ -207,7 +237,7 @@ export default function ThreeViewport({
         }
       });
     });
-  }, [structureStates, selectedStructure]);
+  }, [structureStates, selectedStructure, surgeryPreview?.view]);
 
   // Center & Fit Camera
   const centerAndFitCamera = () => {
@@ -304,6 +334,8 @@ export default function ThreeViewport({
         onClick={handleCanvasClick}
         className="w-full h-full cursor-grab active:cursor-grabbing"
       />
+
+      {loadError && <div className="viewport-error" role="status">{loadError}</div>}
 
       {/* Viewport Info Overlay */}
       <div className="absolute bottom-4 left-4 pointer-events-none text-[11px] text-slate-400 bg-slate-900/80 px-3 py-1.5 rounded-lg border border-slate-800 flex items-center gap-3">
